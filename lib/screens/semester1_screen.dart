@@ -90,12 +90,14 @@ class _Semester1ScreenState extends State<Semester1Screen> with SingleTickerProv
                       children: [
                         ChoiceChip(
                           label: const Text('Semua unit'),
+                          labelStyle: _chipLabel(c, !_reviewOnly),
                           selected: !_reviewOnly,
                           onSelected: (_) => setState(() => _reviewOnly = false),
                         ),
                         ChoiceChip(
                           avatar: Icon(Icons.bookmark_rounded, size: 16, color: c.gold),
                           label: Text('Ulang kaji (${bookmarks.length})'),
+                          labelStyle: _chipLabel(c, _reviewOnly),
                           selected: _reviewOnly,
                           onSelected: (_) => setState(() => _reviewOnly = true),
                         ),
@@ -117,6 +119,13 @@ class _Semester1ScreenState extends State<Semester1Screen> with SingleTickerProv
       ),
     );
   }
+
+  TextStyle _chipLabel(AppColors c, bool selected) => TextStyle(
+        fontFamily: AppTheme.uiFont,
+        fontSize: 13.5,
+        fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+        color: selected ? c.accent : c.textMuted,
+      );
 }
 
 class _TwoColumn extends StatelessWidget {
@@ -536,7 +545,7 @@ class _LessonRowState extends State<_LessonRow> {
                     const SizedBox(width: 10),
                     if (lesson.enabled)
                       narrow
-                          ? Icon(Icons.arrow_back_rounded, size: 18, color: st.fg == c.textMuted ? c.accent : st.fg)
+                          ? Icon(Icons.arrow_forward_rounded, size: 18, color: st.fg == c.textMuted ? c.accent : st.fg)
                           : Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(color: c.accentSoft, borderRadius: BorderRadius.circular(999)),
@@ -548,7 +557,7 @@ class _LessonRowState extends State<_LessonRow> {
                                     style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c.accent),
                                   ),
                                   const SizedBox(width: 4),
-                                  Icon(Icons.arrow_back_rounded, size: 14, color: c.accent),
+                                  Icon(Icons.arrow_forward_rounded, size: 14, color: c.accent),
                                 ],
                               ),
                             )

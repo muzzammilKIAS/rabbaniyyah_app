@@ -37,11 +37,21 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0.5,
         foregroundColor: c.text,
-        titleTextStyle: const TextStyle(
+        iconTheme: IconThemeData(color: c.text),
+        titleTextStyle: TextStyle(
           fontFamily: headingFont,
           fontWeight: FontWeight.w700,
           fontSize: 18,
+          color: c.text,
         ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: c.surface,
+        selectedColor: c.accentSoft,
+        checkmarkColor: c.accent,
+        side: BorderSide(color: c.border),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       ),
       cardColor: c.surface,
       dividerColor: c.border,

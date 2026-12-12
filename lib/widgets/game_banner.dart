@@ -28,9 +28,9 @@ class _GameBannerState extends State<GameBanner> {
       final uri = Uri.parse(kGameUrl);
       final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!ok && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تعذر فتح رابط التحدي. حاول مرة أخرى.')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('تعذر فتح رابط التحدي. حاول مرة أخرى.')));
       }
     } finally {
       if (mounted) setState(() => _opening = false);
@@ -79,9 +79,9 @@ class _GameBannerState extends State<GameBanner> {
                       left: -20,
                       child: GeometricCornerMotif(color: Colors.white.withValues(alpha: 0.14), size: 110),
                     ),
-                    Row(
-                      children: [
-                        Container(
+                    LayoutBuilder(
+                      builder: (context, box) {
+                        final icon = Container(
                           width: 54,
                           height: 54,
                           alignment: Alignment.center,
@@ -90,68 +90,53 @@ class _GameBannerState extends State<GameBanner> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
                           ),
-                          child: const Text('⛰', style: TextStyle(fontSize: 26)),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.2),
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: const Text(
-                                      'جديد · لعبة صفية مباشرة',
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white,
-                                      ),
-                                    ),
+                          child: Icon(Icons.terrain_rounded, size: 28, color: c.goldSoft),
+                        );
+                        final texts = Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(999),
                                   ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'تحدي جبل الربانية',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.uiFont,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 20,
-                                  color: Colors.white,
+                                  child: const Text(
+                                    'جديد · لعبة صفية مباشرة',
+                                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white),
+                                  ),
                                 ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'تحدي جبل الربانية',
+                              style: TextStyle(
+                                fontFamily: AppTheme.uiFont,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 20,
+                                color: Colors.white,
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'سِبَاقٌ إِلَى الْقِمَّةِ — أجب عن الأسئلة وتسلّق الجبل مباشرة أمام الفصل.',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.uiFont,
-                                  fontSize: 12.5,
-                                  height: 1.6,
-                                  color: Colors.white.withValues(alpha: 0.92),
-                                ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'سِبَاقٌ إِلَى الْقِمَّةِ — أجب عن الأسئلة وتسلّق الجبل مباشرة أمام الفصل.',
+                              style: TextStyle(
+                                fontFamily: AppTheme.uiFont,
+                                fontSize: 12.5,
+                                height: 1.6,
+                                color: Colors.white.withValues(alpha: 0.92),
                               ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Container(
+                            ),
+                          ],
+                        );
+                        final button = Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
+                          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
                           child: _opening
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
-                                )
+                              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                               : Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -167,8 +152,34 @@ class _GameBannerState extends State<GameBanner> {
                                     Icon(Icons.arrow_outward_rounded, size: 16, color: c.accentStrong),
                                   ],
                                 ),
-                        ),
-                      ],
+                        );
+                        if (box.maxWidth < 460) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  icon,
+                                  const SizedBox(width: 14),
+                                  Expanded(child: texts),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              Align(alignment: AlignmentDirectional.centerStart, child: button),
+                            ],
+                          );
+                        }
+                        return Row(
+                          children: [
+                            icon,
+                            const SizedBox(width: 16),
+                            Expanded(child: texts),
+                            const SizedBox(width: 12),
+                            button,
+                          ],
+                        );
+                      },
                     ),
                   ],
                 ),
