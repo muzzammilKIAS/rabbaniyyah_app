@@ -85,7 +85,7 @@ class _ReadingCard8State extends State<ReadingCard8> {
                   icon: Icon(
                     _playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded,
                     size: 18,
-                    color: Colors.white,
+                    color: c.onAccent,
                   ),
                   label: Text(
                     _playingAll ? 'إيقاف' : 'استمع للنص كاملاً',
@@ -93,7 +93,7 @@ class _ReadingCard8State extends State<ReadingCard8> {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _playingAll ? c.danger : c.accent,
-                    foregroundColor: Colors.white,
+                    foregroundColor: c.onAccent,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                   ),
@@ -129,7 +129,7 @@ class _ReadingCard8State extends State<ReadingCard8> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: _speakingLine == i ? Colors.white : c.textMuted,
+                        color: _speakingLine == i ? c.onAccent : c.textMuted,
                       ),
                     ),
                   ),
@@ -162,7 +162,7 @@ class _ReadingCard8State extends State<ReadingCard8> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: c.goldSoft,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: c.goldBorder),
             ),
             child: Column(

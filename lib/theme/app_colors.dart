@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// "Emerald Rabbani & Royal Gold" — an inspiring, serene Islamic academic
-/// palette designed for modern educational web & mobile apps.
-/// Features deep forest emerald (#065F46) as primary, vibrant amber gold (#D97706)
-/// as royal accent, alongside clean warm surfaces and crisp typography.
+/// "Mushaf" palette — paper, ink, a deep verdigris green and burnished
+/// gold, drawn from the colours of a hand-copied manuscript rather than a
+/// screen UI kit. Surfaces are flat (no gradients, no drop shadows): depth
+/// comes from hairline rules, generous space and the type itself.
+///
+/// The gradient/shadow fields are kept so older widgets still compile, but
+/// they now resolve to flat colours and a transparent shadow.
 class AppColors {
   final Color gradientStart;
   final Color gradientMiddle;
@@ -30,6 +33,18 @@ class AppColors {
   final Color heroGradientEnd;
   final Color cardShadow;
 
+  /// Text/icon colour that sits on [accent] (white in light mode, ink in
+  /// dark mode where the accent is a pale verdigris).
+  final Color onAccent;
+
+  /// Deep panel colour for the one "ink" block a page may carry (resume
+  /// card, projector slides) and the text on it.
+  final Color ink;
+  final Color onInk;
+
+  /// A stronger hairline for rules that should read as structure.
+  final Color rule;
+
   const AppColors({
     required this.gradientStart,
     required this.gradientMiddle,
@@ -55,60 +70,72 @@ class AppColors {
     required this.heroGradientStart,
     required this.heroGradientEnd,
     required this.cardShadow,
+    required this.onAccent,
+    required this.ink,
+    required this.onInk,
+    required this.rule,
   });
 
   static const light = AppColors(
-    gradientStart: Color(0xFFEFF8F3),
-    gradientMiddle: Color(0xFFF7FAF8),
-    gradientEnd: Color(0xFFF1F5F2),
-    bg: Color(0xFFF4F7F5),
-    surface: Color(0xFFFFFFFF),
-    surface2: Color(0xFFEDF4F0),
-    text: Color(0xFF0F172A),
-    textMuted: Color(0xFF475569),
-    accent: Color(0xFF065F46),
-    accentStrong: Color(0xFF047857),
-    accentSoft: Color(0xFFD1FAE5),
-    accent2: Color(0xFFD97706),
-    accent2Soft: Color(0xFFFEF3C7),
-    border: Color(0xFFE2E8F0),
-    success: Color(0xFF059669),
-    successSoft: Color(0xFFD1FAE5),
-    danger: Color(0xFFE11D48),
-    dangerSoft: Color(0xFFFFE4E6),
-    gold: Color(0xFFD97706),
-    goldSoft: Color(0xFFFEF3C7),
-    goldBorder: Color(0xFFFDE68A),
-    heroGradientStart: Color(0xFF064E3B),
-    heroGradientEnd: Color(0xFF047857),
-    cardShadow: Color(0x0C0F172A),
+    gradientStart: Color(0xFFF6F1E7),
+    gradientMiddle: Color(0xFFF6F1E7),
+    gradientEnd: Color(0xFFF6F1E7),
+    bg: Color(0xFFF6F1E7),
+    surface: Color(0xFFFFFCF6),
+    surface2: Color(0xFFF0E9DC),
+    text: Color(0xFF1D1B16),
+    textMuted: Color(0xFF5F584C),
+    accent: Color(0xFF1E5A48),
+    accentStrong: Color(0xFF164536),
+    accentSoft: Color(0xFFE1EBE3),
+    accent2: Color(0xFF8E621C),
+    accent2Soft: Color(0xFFF3E8D2),
+    border: Color(0xFFE4DBCB),
+    success: Color(0xFF2B6E4B),
+    successSoft: Color(0xFFDFEDE2),
+    danger: Color(0xFFA3362C),
+    dangerSoft: Color(0xFFF6E1DC),
+    gold: Color(0xFF94692A),
+    goldSoft: Color(0xFFF3E8D2),
+    goldBorder: Color(0xFFDCC59B),
+    heroGradientStart: Color(0xFF173F33),
+    heroGradientEnd: Color(0xFF173F33),
+    cardShadow: Color(0x00000000),
+    onAccent: Color(0xFFFFFCF6),
+    ink: Color(0xFF173F33),
+    onInk: Color(0xFFF6F1E7),
+    rule: Color(0xFFD3C7B2),
   );
 
   static const dark = AppColors(
-    gradientStart: Color(0xFF06140E),
-    gradientMiddle: Color(0xFF091B13),
-    gradientEnd: Color(0xFF0D241A),
-    bg: Color(0xFF07140E),
-    surface: Color(0xFF0F261C),
-    surface2: Color(0xFF163527),
-    text: Color(0xFFF1F5F9),
-    textMuted: Color(0xFF94A3B8),
-    accent: Color(0xFF10B981),
-    accentStrong: Color(0xFF34D399),
-    accentSoft: Color(0xFF134231),
-    accent2: Color(0xFFF59E0B),
-    accent2Soft: Color(0xFF3B2E15),
-    border: Color(0xFF1B3D2E),
-    success: Color(0xFF34D399),
-    successSoft: Color(0xFF134231),
-    danger: Color(0xFFFB7185),
-    dangerSoft: Color(0xFF4C1D24),
-    gold: Color(0xFFFBBF24),
-    goldSoft: Color(0xFF3B2E15),
-    goldBorder: Color(0xFF785418),
-    heroGradientStart: Color(0xFF072115),
-    heroGradientEnd: Color(0xFF0D3624),
-    cardShadow: Color(0x35000000),
+    gradientStart: Color(0xFF13130F),
+    gradientMiddle: Color(0xFF13130F),
+    gradientEnd: Color(0xFF13130F),
+    bg: Color(0xFF13130F),
+    surface: Color(0xFF1B1A16),
+    surface2: Color(0xFF25231E),
+    text: Color(0xFFEDE6D7),
+    textMuted: Color(0xFFA9A191),
+    accent: Color(0xFF86C4A8),
+    accentStrong: Color(0xFFA3D6BE),
+    accentSoft: Color(0xFF213930),
+    accent2: Color(0xFFD9AE62),
+    accent2Soft: Color(0xFF372E1E),
+    border: Color(0xFF302E27),
+    success: Color(0xFF85C9A0),
+    successSoft: Color(0xFF1E3427),
+    danger: Color(0xFFE8907F),
+    dangerSoft: Color(0xFF442420),
+    gold: Color(0xFFD6AE66),
+    goldSoft: Color(0xFF372E1E),
+    goldBorder: Color(0xFF6A5532),
+    heroGradientStart: Color(0xFF1E3B31),
+    heroGradientEnd: Color(0xFF1E3B31),
+    cardShadow: Color(0x00000000),
+    onAccent: Color(0xFF13130F),
+    ink: Color(0xFF1E3B31),
+    onInk: Color(0xFFEDE6D7),
+    rule: Color(0xFF433F35),
   );
 }
 

@@ -56,7 +56,7 @@ class SupplementalSection extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: c.accentSoft.withValues(alpha: 0.55),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: c.accent.withValues(alpha: 0.25)),
           ),
           child: Column(
@@ -67,7 +67,7 @@ class SupplementalSection extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(9),
                     decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(12)),
-                    child: const Icon(Icons.fitness_center_rounded, color: Colors.white, size: 20),
+                    child: Icon(Icons.fitness_center_rounded, color: c.onAccent, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

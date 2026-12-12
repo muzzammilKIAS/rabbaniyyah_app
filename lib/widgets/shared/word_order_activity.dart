@@ -75,7 +75,7 @@ class WordOrderActivityRowState extends State<WordOrderActivityRow> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(6)),
-                child: Text('الجملة ${widget.index + 1}', style: const TextStyle(fontSize: 11.5, color: Colors.white, fontWeight: FontWeight.bold)),
+                child: Text('الجملة ${widget.index + 1}', style: TextStyle(fontSize: 11.5, color: c.onAccent, fontWeight: FontWeight.bold)),
               ),
               const Spacer(),
               if (_selected.isNotEmpty)
@@ -142,7 +142,6 @@ class WordOrderActivityRowState extends State<WordOrderActivityRow> {
                     color: c.surface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: c.goldBorder, width: 1.4),
-                    boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 4, offset: const Offset(0, 2))],
                   ),
                   child: Text(t, style: TextStyle(fontFamily: AppTheme.arabicFont, fontSize: 17, fontWeight: FontWeight.w700, color: c.text)),
                 ),

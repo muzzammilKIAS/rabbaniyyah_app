@@ -244,7 +244,7 @@ class _WordOrderInteractiveRow extends StatelessWidget {
                 ),
                 child: Text(
                   'الجملة ${index + 1}',
-                  style: const TextStyle(fontSize: 11.5, color: Colors.white, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 11.5, color: c.onAccent, fontWeight: FontWeight.bold),
                 ),
               ),
               const Spacer(),
@@ -342,14 +342,11 @@ class _WordOrderInteractiveRow extends StatelessWidget {
                     color: c.surface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: c.goldBorder, width: 1.4),
-                    boxShadow: [
-                      BoxShadow(color: c.cardShadow, blurRadius: 4, offset: const Offset(0, 2)),
-                    ],
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.add_rounded, size: 14, color: Colors.amber),
+                      Icon(Icons.add_rounded, size: 14, color: c.gold),
                       const SizedBox(width: 4),
                       Text(
                         t,

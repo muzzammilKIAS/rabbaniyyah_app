@@ -4,7 +4,6 @@ import '../../data/curriculum.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
-import '../atmosphere.dart';
 import '../common.dart';
 
 class ReadingCard extends StatefulWidget {
@@ -98,14 +97,14 @@ class _ReadingCardState extends State<ReadingCard> {
               const Expanded(child: CardHeading('🎧 اِقْرَأِ النَّصَّ بِصَوْتٍ مُرْتَفِعٍ مَعَ زَمِيلِكَ')),
               ElevatedButton.icon(
                 onPressed: _playAll,
-                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: Colors.white),
+                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: c.onAccent),
                 label: Text(
                   _playingAll ? 'إيقاف' : 'استمع للنص كاملاً',
                   style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _playingAll ? c.danger : c.accent,
-                  foregroundColor: Colors.white,
+                  foregroundColor: c.onAccent,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                 ),
@@ -169,7 +168,7 @@ class _ReadingCardState extends State<ReadingCard> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: _speakingLine == i ? Colors.white : c.textMuted,
+                        color: _speakingLine == i ? c.onAccent : c.textMuted,
                       ),
                     ),
                   ),
@@ -195,24 +194,14 @@ class _ReadingCardState extends State<ReadingCard> {
           // Ornate Quran Ayah Showcase Card
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [c.surface2, c.surface],
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: c.goldBorder, width: 1.6),
-              boxShadow: [BoxShadow(color: c.gold.withValues(alpha: 0.12), blurRadius: 18, offset: const Offset(0, 4))],
+              color: c.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: c.goldBorder),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 children: [
-                  Positioned(
-                    top: -15,
-                    left: -15,
-                    child: GeometricCornerMotif(color: c.gold.withValues(alpha: 0.16), size: 90),
-                  ),
                   Padding(
                     padding: const EdgeInsets.all(20),
                     child: Column(
@@ -269,7 +258,7 @@ class _ReadingCardState extends State<ReadingCard> {
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                           decoration: BoxDecoration(
                             color: c.surface.withValues(alpha: 0.8),
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: c.goldBorder.withValues(alpha: 0.5)),
                           ),
                           child: TashkeelText(
@@ -304,7 +293,7 @@ class _ReadingCardState extends State<ReadingCard> {
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
                             color: c.surface,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: c.border),
                           ),
                           child: Row(
@@ -324,7 +313,7 @@ class _ReadingCardState extends State<ReadingCard> {
                                       Icon(
                                         _speakingLine == -1 ? Icons.stop_rounded : Icons.play_arrow_rounded,
                                         size: 18,
-                                        color: _speakingLine == -1 ? Colors.white : c.gold,
+                                        color: _speakingLine == -1 ? c.onAccent : c.gold,
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
@@ -333,7 +322,7 @@ class _ReadingCardState extends State<ReadingCard> {
                                           fontFamily: AppTheme.uiFont,
                                           fontSize: 12,
                                           fontWeight: FontWeight.w800,
-                                          color: _speakingLine == -1 ? Colors.white : c.gold,
+                                          color: _speakingLine == -1 ? c.onAccent : c.gold,
                                         ),
                                       ),
                                     ],

@@ -1,4 +1,6 @@
 {
   "٨ مفردات متقنة": "Dashboard stat tile: a fixed, hard-coded claim ('8 words mastered') shown regardless of the student's activity. Not syllabus text. Replaced by real XP / exercise counts.",
-  "أسماء الله الحسنى والقواعد": "Subtitle of the same fixed dashboard stat tile. Not syllabus text."
+  "أسماء الله الحسنى والقواعد": "Subtitle of the same fixed dashboard stat tile. Not syllabus text.",
+  "عرض وسام الإنجاز 🏆": "Button label on the lesson closing card. UI chrome, not syllabus text. The trophy emoji was dropped; the Arabic words are unchanged ('عرض وسام الإنجاز').",
+  "عرض الوسام 🏆": "Button label on the 'all objectives met' banner. UI chrome, not syllabus text. The trophy emoji was dropped; the Arabic words are unchanged ('عرض الوسام')."
 }
