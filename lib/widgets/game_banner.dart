@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/game_link.dart';
-import 'atmosphere.dart';
 
 /// Banner promosi permainan kelas langsung "Rabbaniyyah Mountain Challenge".
 ///
@@ -40,139 +39,114 @@ class _GameBannerState extends State<GameBanner> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
+
+    final mark = Container(
+      width: 52,
+      height: 52,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c.goldBorder)),
+      child: Icon(Icons.landscape_outlined, size: 24, color: c.gold),
+    );
+
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'جديد · لعبة صفية مباشرة',
+          style: TextStyle(
+            fontFamily: AppTheme.uiFont,
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: c.gold,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'تحدي جبل الربانية',
+          style: TextStyle(
+            fontFamily: AppTheme.displayFont,
+            fontWeight: FontWeight.w700,
+            fontSize: 23,
+            height: 1.4,
+            color: c.text,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'سِبَاقٌ إِلَى الْقِمَّةِ — أجب عن الأسئلة وتسلّق الجبل مباشرة أمام الفصل.',
+          style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 13.5, height: 1.7, color: c.textMuted),
+        ),
+      ],
+    );
+
+    final cta = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_opening)
+          SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: c.accent))
+        else ...[
+          Text(
+            'ابدأ اللعب',
+            style: TextStyle(
+              fontFamily: AppTheme.uiFont,
+              fontWeight: FontWeight.w800,
+              fontSize: 14,
+              color: c.accent,
+            ),
+          ),
+          const SizedBox(width: 6),
+          AnimatedSlide(
+            duration: AppMotion.of(context, AppMotion.fast),
+            curve: AppMotion.curve,
+            offset: Offset(_hover ? -0.15 : 0, _hover ? -0.15 : 0),
+            child: Icon(Icons.north_west_rounded, size: 16, color: c.accent),
+          ),
+        ],
+      ],
+    );
+
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        transform: Matrix4.translationValues(0, _hover ? -4 : 0, 0),
+      child: Semantics(
+        button: true,
+        link: true,
         child: Material(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          color: c.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           child: InkWell(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             onTap: _open,
-            child: Container(
+            child: AnimatedContainer(
+              duration: AppMotion.of(context, AppMotion.fast),
               width: double.infinity,
-              padding: const EdgeInsets.all(22),
+              padding: EdgeInsets.symmetric(horizontal: narrow ? 18 : 24, vertical: 20),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                  colors: [c.accentStrong, c.accent],
-                ),
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: c.accent.withValues(alpha: _hover ? 0.35 : 0.22),
-                    blurRadius: _hover ? 24 : 16,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: _hover ? c.goldBorder : c.border),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      top: -20,
-                      left: -20,
-                      child: GeometricCornerMotif(color: Colors.white.withValues(alpha: 0.14), size: 110),
-                    ),
-                    Row(
+              child: narrow
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 54,
-                          height: 54,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
-                          ),
-                          child: const Text('⛰', style: TextStyle(fontSize: 26)),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [mark, const SizedBox(width: 16), Expanded(child: text)],
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.2),
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: const Text(
-                                      'جديد · لعبة صفية مباشرة',
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'تحدي جبل الربانية',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.uiFont,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 20,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'سِبَاقٌ إِلَى الْقِمَّةِ — أجب عن الأسئلة وتسلّق الجبل مباشرة أمام الفصل.',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.uiFont,
-                                  fontSize: 12.5,
-                                  height: 1.6,
-                                  color: Colors.white.withValues(alpha: 0.92),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: _opening
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'ابدأ اللعب',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 13,
-                                        color: c.accentStrong,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Icon(Icons.arrow_outward_rounded, size: 16, color: c.accentStrong),
-                                  ],
-                                ),
-                        ),
+                        const SizedBox(height: 14),
+                        Padding(padding: const EdgeInsetsDirectional.only(start: 68), child: cta),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        mark,
+                        const SizedBox(width: 20),
+                        Expanded(child: text),
+                        const SizedBox(width: 20),
+                        cta,
                       ],
                     ),
-                  ],
-                ),
-              ),
             ),
           ),
         ),

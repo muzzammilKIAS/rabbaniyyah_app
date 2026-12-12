@@ -70,9 +70,8 @@ class LessonCompletionPanel extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: done ? c.success.withValues(alpha: 0.5) : c.border),
-        boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 16, offset: const Offset(0, 4))],
       ),
       child: Directionality(
         textDirection: TextDirection.ltr,
@@ -135,7 +134,7 @@ class LessonCompletionPanel extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(0, 46),
                     backgroundColor: done ? c.surface2 : c.accent,
-                    foregroundColor: done ? c.text : Colors.white,
+                    foregroundColor: done ? c.text : c.onAccent,
                   ),
                 ),
                 OutlinedButton.icon(
@@ -228,8 +227,8 @@ class _PagerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fg = primary ? Colors.white : c.text;
-    final arrow = Icon(icon, color: primary ? Colors.white : c.accent);
+    final fg = primary ? c.onAccent : c.text;
+    final arrow = Icon(icon, color: primary ? c.onAccent : c.accent);
     return Material(
       color: primary ? c.accent : c.surface,
       borderRadius: BorderRadius.circular(16),
@@ -254,7 +253,7 @@ class _PagerCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTheme.uiFont,
                         fontSize: 12,
-                        color: primary ? Colors.white70 : c.textMuted,
+                        color: primary ? c.onAccent.withValues(alpha: 0.75) : c.textMuted,
                       ),
                     ),
                     const SizedBox(height: 2),

@@ -345,6 +345,10 @@ class _LessonShellState extends State<LessonShell> {
             heroTag: 'lesson-top-${widget.lesson}',
             backgroundColor: c.surface,
             foregroundColor: c.accent,
+            elevation: 0,
+            focusElevation: 0,
+            hoverElevation: 0,
+            shape: CircleBorder(side: BorderSide(color: c.border)),
             onPressed: () {
               _scrollController.animateTo(
                 0,
@@ -369,8 +373,8 @@ class _LessonShellState extends State<LessonShell> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
-                        color: c.surface.withValues(alpha: 0.96),
-                        border: Border(bottom: BorderSide(color: c.border.withValues(alpha: 0.6))),
+                        color: c.bg,
+                        border: Border(bottom: BorderSide(color: c.rule)),
                       ),
                       child: LessonStepRail(items: steps, activeIndex: _active, onTapItem: _scrollToIndex),
                     ),
@@ -430,58 +434,48 @@ class _ClosingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Container(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.fromLTRB(24, 30, 24, 26),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.goldBorder),
-        boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 16, offset: const Offset(0, 4))],
       ),
       child: Column(
         children: [
-          Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            children: [
-              Icon(Icons.auto_awesome_rounded, color: c.gold, size: 22),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.uiFont,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: c.accent,
-                ),
-              ),
-            ],
+          const OrnamentRule(width: 180),
+          const SizedBox(height: 18),
+          Text(
+            splitDecorativeEmoji(title).text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: AppTheme.displayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 26,
+              height: 1.5,
+              color: c.text,
+            ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text(
             'تأكد من مراجعة كلمات القاموس وإكمال التقييم الذاتي أعلاه.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 13, color: c.textMuted),
+            style: TextStyle(fontFamily: AppTheme.displayFont, fontSize: 17, height: 1.7, color: c.textMuted),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 22),
           Wrap(
             spacing: 12,
             runSpacing: 10,
             alignment: WrapAlignment.center,
             children: [
-              ElevatedButton.icon(
+              FilledButton.icon(
                 onPressed: onCelebrate,
-                icon: const Icon(Icons.military_tech_rounded, size: 18),
-                label: const Text('عرض وسام الإنجاز 🏆'),
+                icon: const Icon(Icons.military_tech_outlined, size: 18),
+                label: const Text('عرض وسام الإنجاز'),
               ),
               OutlinedButton.icon(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.home_rounded, size: 18),
+                icon: const Icon(Icons.home_outlined, size: 18),
                 label: const Text('الرجوع إلى القائمة'),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
               ),
             ],
           ),

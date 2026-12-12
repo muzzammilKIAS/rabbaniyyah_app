@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/arabic_text.dart';
 import '../utils/fullscreen.dart' as fullscreen;
+import 'atmosphere.dart';
 
 /// Arabic text that respects the global "baris" (tashkeel) toggle — shows
 /// [text] as authored when the toggle is on, or with diacritics stripped
@@ -44,20 +45,61 @@ class SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final narrow = MediaQuery.sizeOf(context).width < 520;
     return Container(
       margin: margin ?? const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.all(22),
+      padding: EdgeInsets.all(narrow ? 18 : 26),
       decoration: BoxDecoration(
         color: c.surface,
         border: Border.all(color: c.border),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: c.cardShadow, blurRadius: 16, offset: const Offset(0, 4)),
-        ],
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: child,
     );
   }
+}
+
+// Decorative emoji in headings and titles (the source data marks card
+// headings with them). The words stay exactly as written; the emoji is drawn
+// as a matching line icon, or left out where it is only decoration.
+const _emojiClass = r'(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}][\u{FE0F}\u{200D}]*)+';
+final _leadingEmoji = RegExp('^\\s*($_emojiClass)\\s*', unicode: true);
+final _trailingEmoji = RegExp('\\s*($_emojiClass)\\s*\$', unicode: true);
+
+IconData? _iconForEmoji(String e) {
+  final k = e.replaceAll('\u{FE0F}', '');
+  return switch (k) {
+    '✍' => Icons.edit_outlined,
+    '📖' => Icons.menu_book_outlined,
+    '📋' => Icons.assignment_outlined,
+    '👥' => Icons.forum_outlined,
+    '💭' => Icons.chat_bubble_outline_rounded,
+    '💡' => Icons.lightbulb_outline_rounded,
+    '🎧' => Icons.headphones_outlined,
+    '🗣' => Icons.record_voice_over_outlined,
+    '🎬' => Icons.movie_outlined,
+    '🎙' => Icons.mic_none_rounded,
+    '🌟' || '⭐' => Icons.star_border_rounded,
+    '📢' => Icons.graphic_eq_rounded,
+    '🎯' => Icons.track_changes_rounded,
+    '📝' => Icons.edit_note_rounded,
+    '🔊' => Icons.volume_up_outlined,
+    _ => null,
+  };
+}
+
+/// Splits a decorative emoji off the start of [text] and maps it to an icon.
+/// Any emoji left at the end is dropped from the displayed words.
+({IconData? icon, String text}) splitDecorativeEmoji(String text) {
+  IconData? icon;
+  var rest = text;
+  final lead = _leadingEmoji.firstMatch(rest);
+  if (lead != null) {
+    icon = _iconForEmoji(lead.group(1)!);
+    rest = rest.substring(lead.end);
+  }
+  rest = rest.replaceFirst(_trailingEmoji, '');
+  return (icon: icon, text: rest.isEmpty ? text : rest);
 }
 
 class CardHeading extends StatelessWidget {
@@ -66,14 +108,33 @@ class CardHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      stripTashkeel(text),
+    final c = context.colors;
+    final parts = splitDecorativeEmoji(text);
+    final label = Text(
+      stripTashkeel(parts.text),
       style: TextStyle(
         fontFamily: AppTheme.headingFont,
-        fontSize: 18.5,
-        fontWeight: FontWeight.w800,
-        color: context.colors.text,
+        fontSize: 19,
+        fontWeight: FontWeight.w700,
+        height: 1.35,
+        color: c.text,
       ),
+    );
+    return Semantics(
+      header: true,
+      child: parts.icon == null
+          ? label
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Icon(parts.icon, size: 20, color: c.gold),
+                ),
+                const SizedBox(width: 10),
+                Flexible(child: label),
+              ],
+            ),
     );
   }
 }
@@ -91,16 +152,18 @@ class CardInstruction extends StatelessWidget {
         on ? text : stripTashkeel(text),
         style: TextStyle(
           fontFamily: AppTheme.instructionFont,
-          fontSize: 16.5,
-          fontWeight: FontWeight.w600,
+          fontSize: 17,
           color: context.colors.textMuted,
-          height: 1.65,
+          height: 1.7,
         ),
       ),
     );
   }
 }
 
+/// A section heading inside a lesson: a gold star, the section name set
+/// large in Amiri, and a hairline running to the end of the column — the
+/// way a chapter opens in a printed kitab, rather than a pill on a line.
 class StitchDivider extends StatelessWidget {
   const StitchDivider(this.label, {super.key, this.icon});
   final String label;
@@ -109,45 +172,36 @@ class StitchDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final narrow = MediaQuery.sizeOf(context).width < 520;
     return Padding(
-      padding: const EdgeInsets.only(top: 32, bottom: 14),
-      child: Row(
-        children: [
-          Expanded(child: Divider(color: c.border.withValues(alpha: 0.8))),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: c.border),
-                boxShadow: [
-                  BoxShadow(color: c.cardShadow, blurRadius: 6, offset: const Offset(0, 2)),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 16, color: c.gold),
-                    const SizedBox(width: 8),
-                  ],
-                  Text(
-                    stripTashkeel(label),
-                    style: TextStyle(
-                      fontFamily: AppTheme.uiFont,
-                      color: c.accent,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
+      padding: EdgeInsets.only(top: narrow ? 36 : 48, bottom: 4),
+      child: Semantics(
+        header: true,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            StarGlyph(size: 12, color: c.gold),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(
+                stripTashkeel(label),
+                style: TextStyle(
+                  fontFamily: AppTheme.displayFont,
+                  color: c.text,
+                  fontSize: narrow ? 24 : 28,
+                  fontWeight: FontWeight.w700,
+                  height: 1.4,
+                ),
               ),
             ),
-          ),
-          Expanded(child: Divider(color: c.border.withValues(alpha: 0.8))),
-        ],
+            const SizedBox(width: 16),
+            Expanded(child: Container(height: 1, color: c.rule)),
+            if (icon != null) ...[
+              const SizedBox(width: 12),
+              Icon(icon, size: 18, color: c.textMuted),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -163,29 +217,22 @@ class ScoreBadge extends StatelessWidget {
     if (correct == null || total == null) return const SizedBox.shrink();
     final c = context.colors;
     final isFull = correct == total;
+    final fg = isFull ? c.success : c.text;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        color: isFull ? c.successSoft : c.accentSoft,
+        color: isFull ? c.successSoft : c.surface,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: isFull ? c.success : c.accent),
+        border: Border.all(color: isFull ? c.success.withValues(alpha: 0.5) : c.rule),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            isFull ? Icons.stars_rounded : Icons.scoreboard_outlined,
-            size: 16,
-            color: isFull ? c.success : c.accent,
-          ),
+          Icon(isFull ? Icons.check_rounded : Icons.scoreboard_outlined, size: 15, color: fg),
           const SizedBox(width: 6),
           Text(
             'النتيجة: $correct / $total',
-            style: TextStyle(
-              fontSize: 12.5,
-              color: isFull ? c.success : c.accent,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 12.5, color: fg, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -202,22 +249,27 @@ class SpeakButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return InkWell(
-      onTap: onTap,
-      customBorder: const CircleBorder(),
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: speaking ? c.accent2Soft : c.surface2,
-          border: Border.all(color: speaking ? c.accent2 : c.border),
-        ),
-        child: Icon(
-          speaking ? Icons.stop_rounded : Icons.volume_up_rounded,
-          size: size * 0.5,
-          color: c.accent2,
+    return Semantics(
+      button: true,
+      label: speaking ? 'Henti bacaan' : 'Dengar sebutan',
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: AnimatedContainer(
+          duration: AppMotion.of(context, AppMotion.fast),
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: speaking ? c.accent : c.surface,
+            border: Border.all(color: speaking ? c.accent : c.rule),
+          ),
+          child: Icon(
+            speaking ? Icons.stop_rounded : Icons.volume_up_outlined,
+            size: size * 0.5,
+            color: speaking ? c.onAccent : c.accent,
+          ),
         ),
       ),
     );
@@ -283,13 +335,12 @@ class _LessonStepRailState extends State<LessonStepRail> {
     final c = context.colors;
     final items = widget.items;
     return SizedBox(
-      height: 42,
+      height: 48,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            for (var i = 0; i < items.length; i++) ...[
-              if (i > 0) const SizedBox(width: 8),
+            for (var i = 0; i < items.length; i++)
               Builder(
                 key: _keyFor(i),
                 builder: (context) {
@@ -298,53 +349,51 @@ class _LessonStepRailState extends State<LessonStepRail> {
                   return Semantics(
                     button: true,
                     selected: active,
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(999),
-                        onTap: () {
-                          widget.onTapItem?.call(i);
-                          final ctx = item.sectionKey.currentContext;
-                          if (ctx != null) {
-                            Scrollable.ensureVisible(
-                              ctx,
-                              duration: const Duration(milliseconds: 500),
-                              curve: Curves.easeInOutCubic,
-                              alignment: 0.05,
-                            );
-                          }
-                        },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: active ? c.accent : c.surface,
-                            border: Border.all(color: active ? c.accent : c.border),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(item.icon, size: 15, color: active ? c.surface : c.textMuted),
-                              const SizedBox(width: 6),
-                              Text(
-                                stripTashkeel(item.label),
-                                style: TextStyle(
-                                  fontFamily: AppTheme.uiFont,
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: active ? c.surface : c.textMuted,
-                                ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                      onTap: () {
+                        widget.onTapItem?.call(i);
+                        final ctx = item.sectionKey.currentContext;
+                        if (ctx != null) {
+                          Scrollable.ensureVisible(
+                            ctx,
+                            duration: AppMotion.of(context, AppMotion.slow),
+                            curve: AppMotion.curve,
+                            alignment: 0.05,
+                          );
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(height: 3),
+                            AnimatedDefaultTextStyle(
+                              duration: AppMotion.of(context, AppMotion.fast),
+                              style: TextStyle(
+                                fontFamily: AppTheme.uiFont,
+                                fontSize: 13.5,
+                                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                                color: active ? c.text : c.textMuted,
                               ),
-                            ],
-                          ),
+                              child: Text(stripTashkeel(item.label)),
+                            ),
+                            const SizedBox(height: 9),
+                            AnimatedContainer(
+                              duration: AppMotion.of(context, AppMotion.medium),
+                              curve: AppMotion.curve,
+                              height: 2,
+                              width: active ? 28 : 0,
+                              decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(1)),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   );
                 },
               ),
-            ],
           ],
         ),
       ),
