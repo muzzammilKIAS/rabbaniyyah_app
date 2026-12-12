@@ -78,14 +78,14 @@ class _ReadingCard12State extends State<ReadingCard12> {
               const Expanded(child: CardHeading('🎧 اِقْرَأِ النَّصَّ بِصَوْتٍ مُرْتَفِعٍ مَعَ زَمِيلِكَ')),
               ElevatedButton.icon(
                 onPressed: _playAll,
-                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: c.onAccent),
+                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: Colors.white),
                 label: Text(
                   _playingAll ? 'إيقاف' : 'استمع للنص كاملاً',
                   style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _playingAll ? c.danger : c.accent,
-                  foregroundColor: c.onAccent,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                 ),
@@ -121,7 +121,7 @@ class _ReadingCard12State extends State<ReadingCard12> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: _speakingLine == i ? c.onAccent : c.textMuted,
+                        color: _speakingLine == i ? Colors.white : c.textMuted,
                       ),
                     ),
                   ),
@@ -154,7 +154,7 @@ class _ReadingCard12State extends State<ReadingCard12> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: c.goldSoft,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: c.goldBorder),
             ),
             child: Column(

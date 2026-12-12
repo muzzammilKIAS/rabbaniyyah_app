@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
-import '../common.dart';
 import '../confetti.dart';
 
 class CelebrationDialog extends StatefulWidget {
@@ -55,7 +54,7 @@ class _CelebrationDialogState extends State<CelebrationDialog> with SingleTicker
   Widget build(BuildContext context) {
     final c = context.colors;
     final dialog = ScaleTransition(
-      scale: CurvedAnimation(parent: _anim, curve: Curves.easeOutBack),
+      scale: CurvedAnimation(parent: _anim, curve: Curves.elasticOut),
       child: Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
@@ -64,8 +63,15 @@ class _CelebrationDialogState extends State<CelebrationDialog> with SingleTicker
           padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(
             color: c.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: c.goldBorder),
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: c.goldBorder, width: 1.6),
+            boxShadow: [
+              BoxShadow(
+                color: c.gold.withValues(alpha: 0.25),
+                blurRadius: 36,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -75,10 +81,20 @@ class _CelebrationDialogState extends State<CelebrationDialog> with SingleTicker
                 height: 76,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: c.ink,
-                  border: Border.all(color: c.gold, width: 2),
+                  gradient: LinearGradient(
+                    colors: [c.gold, c.accent2],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: c.gold.withValues(alpha: 0.4),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
-                child: Icon(Icons.emoji_events_outlined, color: c.gold, size: 36),
+                child: const Icon(Icons.emoji_events_rounded, color: Colors.white, size: 40),
               ),
               const SizedBox(height: 18),
               Row(
@@ -93,14 +109,13 @@ class _CelebrationDialogState extends State<CelebrationDialog> with SingleTicker
               ),
               const SizedBox(height: 12),
               Text(
-                splitDecorativeEmoji(widget.title ?? 'ممتاز! بارك الله فيك').text,
+                widget.title ?? 'ممتاز! بارك الله فيك',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: AppTheme.displayFont,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 26,
-                  height: 1.5,
-                  color: c.text,
+                  fontFamily: AppTheme.uiFont,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 22,
+                  color: c.accent,
                 ),
               ),
               const SizedBox(height: 8),

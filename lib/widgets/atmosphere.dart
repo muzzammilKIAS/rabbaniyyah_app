@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
@@ -102,6 +103,25 @@ class _CornerPainter extends CustomPainter {
   bool shouldRepaint(covariant _CornerPainter old) => old.color != color;
 }
 
+/// A large, heavily-blurred colour disc used to build soft ambient glow
+/// behind a page's content — cheap atmosphere that reads as depth rather
+/// than decoration.
+class GlowCircle extends StatelessWidget {
+  const GlowCircle({super.key, required this.size, required this.color});
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+      child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80), child: const SizedBox.expand()),
+    );
+  }
+}
+
 /// Plays a fade + slide-up entrance for [child] over the slice
 /// [start, end] of [controller]'s 0..1 timeline — used to stagger a
 /// page's sections in from top to bottom instead of popping in at once.
@@ -121,99 +141,85 @@ class Staggered extends StatelessWidget {
       opacity: fade,
       child: AnimatedBuilder(
         animation: fade,
-        builder: (context, innerChild) => Transform.translate(offset: Offset(0, (1 - fade.value) * 10), child: innerChild),
+        builder: (context, innerChild) => Transform.translate(offset: Offset(0, (1 - fade.value) * 18), child: innerChild),
         child: child,
       ),
     );
   }
 }
 
-/// Full-bleed page background shared by every screen: flat paper. Earlier
-/// versions layered a gradient, a tiled pattern and two "breathing" glow
-/// discs here; the page now lets the content and its rules carry it.
-class PageBackdrop extends StatelessWidget {
+/// Full-bleed page background shared by every screen: a soft 3-stop
+/// gradient, a faint tiled geometric pattern, and two slowly "breathing"
+/// glow discs — so the page reads as one atmospheric web surface rather
+/// than a small card floating in blank space either side.
+class PageBackdrop extends StatefulWidget {
   const PageBackdrop({super.key, required this.child});
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.colors.bg,
-    // Fill the whole body even when the content is shorter than the window.
-    child: LayoutBuilder(
-      builder: (context, box) => box.hasBoundedHeight && box.hasBoundedWidth
-          ? SizedBox(width: box.maxWidth, height: box.maxHeight, child: child)
-          : child,
-    ),
-  );
+  State<PageBackdrop> createState() => _PageBackdropState();
 }
 
-/// A small eight-pointed star (two overlapped squares), the one ornament
-/// the design uses — as a list marker, a section mark and a rule centre.
-class StarGlyph extends StatelessWidget {
-  const StarGlyph({super.key, this.size = 10, this.color, this.filled = true});
-  final double size;
-  final Color? color;
-  final bool filled;
+class _PageBackdropState extends State<PageBackdrop> with SingleTickerProviderStateMixin {
+  late final AnimationController _breathe;
 
   @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: _StarGlyphPainter(color ?? context.colors.gold, filled),
-      ),
-    );
+  void initState() {
+    super.initState();
+    _breathe = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
   }
-}
-
-class _StarGlyphPainter extends CustomPainter {
-  _StarGlyphPainter(this.color, this.filled);
-  final Color color;
-  final bool filled;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final r = size.width / 2;
-    final c = Offset(r, r);
-    final paint = Paint()
-      ..color = color
-      ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..isAntiAlias = true;
-    final path = Path();
-    for (var i = 0; i < 16; i++) {
-      final a = -math.pi / 2 + i * math.pi / 8;
-      final rr = i.isEven ? r : r * 0.62;
-      final p = c + Offset(math.cos(a) * rr, math.sin(a) * rr);
-      i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The ambient "breathing" glow is decoration only — keep it still when
+    // the user asks for reduced motion.
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _breathe.stop();
+    } else if (!_breathe.isAnimating) {
+      _breathe.repeat(reverse: true);
     }
-    path.close();
-    canvas.drawPath(path, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _StarGlyphPainter old) => old.color != color || old.filled != filled;
-}
-
-/// A hairline with a star at its centre — the manuscript "fasl" mark that
-/// separates blocks of a page.
-class OrnamentRule extends StatelessWidget {
-  const OrnamentRule({super.key, this.width, this.color});
-  final double? width;
-  final Color? color;
+  void dispose() {
+    _breathe.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final line = Expanded(child: Container(height: 1, color: color ?? c.rule));
-    return SizedBox(
-      width: width,
-      child: Row(
-        mainAxisSize: width == null ? MainAxisSize.max : MainAxisSize.min,
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [c.gradientStart, c.gradientMiddle, c.gradientEnd],
+        ),
+      ),
+      child: Stack(
         children: [
-          line,
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: StarGlyph(size: 9, color: c.gold)),
-          line,
+          GeometricPatternOverlay(color: c.text),
+          AnimatedBuilder(
+            animation: _breathe,
+            builder: (context, child) {
+              final t = _breathe.value;
+              return Stack(children: [
+                Positioned(
+                  top: -120 + t * 12,
+                  right: -90,
+                  child: GlowCircle(size: 300 + t * 16, color: c.accent.withValues(alpha: 0.14 + t * 0.05)),
+                ),
+                Positioned(
+                  bottom: -150 + t * 14,
+                  left: -100,
+                  child: GlowCircle(size: 320 - t * 18, color: c.accent2.withValues(alpha: 0.10 + t * 0.04)),
+                ),
+              ]);
+            },
+          ),
+          widget.child,
         ],
       ),
     );

@@ -94,11 +94,11 @@ class _ReadingCard2State extends State<ReadingCard2> {
               const Expanded(child: CardHeading('🎧 اِقْرَأِ النَّصَّ بِصَوْتٍ مُرْتَفِعٍ مَعَ زَمِيلِكَ')),
               ElevatedButton.icon(
                 onPressed: _playAll,
-                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: c.onAccent),
+                icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 18, color: Colors.white),
                 label: Text(_playingAll ? 'إيقاف' : 'استمع للنص كاملاً', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _playingAll ? c.danger : c.accent,
-                  foregroundColor: c.onAccent,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                 ),
@@ -127,7 +127,7 @@ class _ReadingCard2State extends State<ReadingCard2> {
                       border: Border.all(color: c.border),
                     ),
                     child: Text('${i + 1}',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _speakingLine == i ? c.onAccent : c.textMuted)),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _speakingLine == i ? Colors.white : c.textMuted)),
                   ),
                   const SizedBox(width: 12),
                   if (!TtsService.canSpeak(Dars112.readingLines[i]))
@@ -154,12 +154,12 @@ class _ReadingCard2State extends State<ReadingCard2> {
           // Quran ayah — always played from real recitation, never TTS.
           Container(
             decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: c.goldBorder),
+              gradient: LinearGradient(colors: [c.surface2, c.surface], begin: Alignment.topRight, end: Alignment.bottomLeft),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: c.goldBorder, width: 1.6),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(20),
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -169,7 +169,7 @@ class _ReadingCard2State extends State<ReadingCard2> {
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
                         color: c.surface.withValues(alpha: 0.8),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: c.goldBorder.withValues(alpha: 0.5)),
                       ),
                       child: Text(
@@ -181,7 +181,7 @@ class _ReadingCard2State extends State<ReadingCard2> {
                     const SizedBox(height: 14),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.border)),
+                      decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.border)),
                       child: Row(
                         children: [
                           InkWell(
@@ -197,14 +197,14 @@ class _ReadingCard2State extends State<ReadingCard2> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(_speakingLine == -1 ? Icons.stop_rounded : Icons.play_arrow_rounded,
-                                      size: 18, color: _speakingLine == -1 ? c.onAccent : c.gold),
+                                      size: 18, color: _speakingLine == -1 ? Colors.white : c.gold),
                                   const SizedBox(width: 6),
                                   Text(_speakingLine == -1 ? 'إيقاف التلاوة' : 'استمع للتلاوة',
                                       style: TextStyle(
                                           fontFamily: AppTheme.uiFont,
                                           fontSize: 12,
                                           fontWeight: FontWeight.w800,
-                                          color: _speakingLine == -1 ? c.onAccent : c.gold)),
+                                          color: _speakingLine == -1 ? Colors.white : c.gold)),
                                 ],
                               ),
                             ),
