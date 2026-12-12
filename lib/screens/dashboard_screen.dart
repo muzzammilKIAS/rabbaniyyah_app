@@ -5,6 +5,7 @@ import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/arabic_text.dart';
+import '../utils/fullscreen.dart' as fullscreen;
 import '../widgets/atmosphere.dart';
 import '../widgets/common.dart';
 import '../utils/lesson_router.dart';
@@ -114,16 +115,12 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
                             child: wide
                                 ? Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: _semesters
-                                        .map(
-                                          (s) => Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.symmetric(horizontal: 6),
-                                              child: _SemesterCard(info: s),
-                                            ),
-                                          ),
-                                        )
-                                        .toList(),
+                                    children: [
+                                      for (var i = 0; i < _semesters.length; i++) ...[
+                                        if (i > 0) const SizedBox(width: 14),
+                                        Expanded(child: _SemesterCard(info: _semesters[i])),
+                                      ],
+                                    ],
                                   )
                                 : Column(
                                     children: _semesters
@@ -346,7 +343,7 @@ class _TopNavBar extends StatelessWidget {
           ),
           // Projector fullscreen is a desktop/classroom tool — drop it on
           // phones so the brand title keeps its room.
-          if (MediaQuery.sizeOf(context).width >= 480)
+          if (fullscreen.isFullscreenSupported && MediaQuery.sizeOf(context).width >= 480)
             Container(
               margin: const EdgeInsets.only(left: 8),
               decoration: BoxDecoration(
@@ -614,13 +611,12 @@ class _StatsRow extends StatelessWidget {
 
         if (wide) {
           return Row(
-            children: items
-                .map(
-                  (it) => Expanded(
-                    child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: it),
-                  ),
-                )
-                .toList(),
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) const SizedBox(width: 14),
+                Expanded(child: items[i]),
+              ],
+            ],
           );
         } else {
           return Column(
@@ -808,10 +804,14 @@ class _DailyQuoteCardState extends State<_DailyQuoteCard> {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 10),
+          Container(height: 1, color: c.goldBorder.withValues(alpha: 0.45)),
+          const SizedBox(height: 10),
           Text(
             '“Dan katakanlah: Wahai Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.”',
-            style: TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic, color: c.textMuted, height: 1.5),
+            textDirection: TextDirection.ltr,
+            textAlign: TextAlign.right,
+            style: TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic, color: c.textMuted, height: 1.55),
           ),
         ],
       ),
@@ -916,10 +916,10 @@ class _SemesterCardState extends State<_SemesterCard> {
                 child: Stack(
                   children: [
                     Positioned(
-                      top: -24,
-                      right: -24,
+                      bottom: -30,
+                      right: -30,
                       child: GeometricCornerMotif(
-                        color: isEnabled ? c.accent.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.08),
+                        color: isEnabled ? c.accent.withValues(alpha: 0.10) : Colors.grey.withValues(alpha: 0.07),
                         size: 96,
                       ),
                     ),
@@ -1041,7 +1041,7 @@ class _SemesterCardState extends State<_SemesterCard> {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                Icon(Icons.arrow_back_rounded, size: 16, color: isEnabled ? c.accent : c.textMuted),
+                                Icon(Icons.arrow_forward_rounded, size: 16, color: isEnabled ? c.accent : c.textMuted),
                               ],
                             ),
                           ],

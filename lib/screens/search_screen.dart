@@ -154,7 +154,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                               ],
                                             ),
                                           ),
-                                          Icon(Icons.arrow_back_rounded, size: 18, color: c.textMuted),
+                                          Icon(Icons.arrow_forward_rounded, size: 18, color: c.textMuted),
                                         ],
                                       ),
                                     ),

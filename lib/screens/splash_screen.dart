@@ -156,7 +156,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Icon(Icons.arrow_back_rounded, color: c.gold, size: 18),
+                            Icon(Icons.arrow_forward_rounded, color: c.gold, size: 18),
                           ],
                         ),
                       ),
