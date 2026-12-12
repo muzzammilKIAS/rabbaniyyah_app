@@ -79,10 +79,10 @@ class _Semester1ScreenState extends State<Semester1Screen> with SingleTickerProv
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: twoCol ? 1180 : 760),
                 child: ListView(
-                  padding: EdgeInsets.fromLTRB(width >= 700 ? 28 : 18, 12, width >= 700 ? 28 : 18, 48),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
                   children: [
                     Staggered(controller: _entrance, start: 0, end: 0.5, child: const _BookHeader()),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 14),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -90,20 +90,18 @@ class _Semester1ScreenState extends State<Semester1Screen> with SingleTickerProv
                       children: [
                         ChoiceChip(
                           label: const Text('Semua unit'),
-                          labelStyle: _chipLabel(c, !_reviewOnly),
                           selected: !_reviewOnly,
                           onSelected: (_) => setState(() => _reviewOnly = false),
                         ),
                         ChoiceChip(
                           avatar: Icon(Icons.bookmark_rounded, size: 16, color: c.gold),
                           label: Text('Ulang kaji (${bookmarks.length})'),
-                          labelStyle: _chipLabel(c, _reviewOnly),
                           selected: _reviewOnly,
                           onSelected: (_) => setState(() => _reviewOnly = true),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
                     if (_reviewOnly && unitCards.isEmpty)
                       _EmptyReview(onShowAll: () => setState(() => _reviewOnly = false))
                     else if (twoCol)
@@ -120,13 +118,6 @@ class _Semester1ScreenState extends State<Semester1Screen> with SingleTickerProv
     );
   }
 }
-
-TextStyle _chipLabel(AppColors c, bool selected) => TextStyle(
-  fontFamily: AppTheme.uiFont,
-  fontSize: 13,
-  fontWeight: FontWeight.w600,
-  color: selected ? c.bg : c.text,
-);
 
 class _TwoColumn extends StatelessWidget {
   const _TwoColumn({required this.children});
@@ -161,26 +152,35 @@ class _BookHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final app = context.watch<AppState>();
-    final narrow = MediaQuery.sizeOf(context).width < 520;
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: c.border),
+        boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 16, offset: const Offset(0, 4))],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                '١',
-                style: TextStyle(
-                  fontFamily: AppTheme.displayFont,
-                  fontSize: narrow ? 56 : 72,
-                  fontWeight: FontWeight.w700,
-                  height: 1.1,
-                  color: c.gold,
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(color: c.accentSoft, borderRadius: BorderRadius.circular(14)),
+                alignment: Alignment.center,
+                child: Text(
+                  '١',
+                  style: TextStyle(
+                    fontFamily: AppTheme.quranFont,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: c.accent,
+                  ),
                 ),
               ),
-              SizedBox(width: narrow ? 16 : 24),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,72 +188,64 @@ class _BookHeader extends StatelessWidget {
                     Text(
                       'اللغة العربية الربانية ١',
                       style: TextStyle(
-                        fontFamily: AppTheme.displayFont,
-                        fontWeight: FontWeight.w700,
-                        fontSize: narrow ? 26 : 34,
-                        height: 1.4,
+                        fontFamily: AppTheme.uiFont,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 20,
                         color: c.text,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
                       'أربع وحدات تعليمية · اثنا عشر درسا تطبيقيا',
-                      style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 14, color: c.textMuted),
+                      style: TextStyle(
+                        fontFamily: AppTheme.uiFont,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: c.textMuted,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
-              ProgressRing(value: app.overallProgress, size: narrow ? 52 : 60, stroke: 3),
+              ProgressRing(value: app.overallProgress, size: 56, stroke: 5),
             ],
           ),
-          const SizedBox(height: 18),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: c.rule), bottom: BorderSide(color: c.rule)),
-            ),
-            child: Directionality(
-              textDirection: TextDirection.ltr,
-              child: Wrap(
-                spacing: 22,
-                runSpacing: 8,
-                children: [
-                  _Metric(
-                    icon: Icons.check_circle_outline_rounded,
-                    text: '${app.completedCount} / ${kLessons.length} pelajaran selesai',
-                  ),
-                  _Metric(
-                    icon: Icons.edit_note_rounded,
-                    text: '${app.totalExercisesDone} / ${app.totalExercises} latihan',
-                  ),
-                  _Metric(icon: Icons.bolt_outlined, text: '${app.xp} XP', color: c.gold),
-                ],
-              ),
+          const SizedBox(height: 14),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Wrap(
+              spacing: 18,
+              runSpacing: 6,
+              children: [
+                _Metric(
+                  icon: Icons.check_circle_outline_rounded,
+                  text: '${app.completedCount} / ${kLessons.length} pelajaran selesai',
+                ),
+                _Metric(
+                  icon: Icons.fitness_center_rounded,
+                  text: '${app.totalExercisesDone} / ${app.totalExercises} latihan',
+                ),
+                _Metric(icon: Icons.bolt_rounded, text: '${app.xp} XP', color: c.gold),
+              ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           Material(
-            color: c.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              side: BorderSide(color: c.border),
-            ),
+            color: c.surface2,
+            borderRadius: BorderRadius.circular(12),
             child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderRadius: BorderRadius.circular(12),
               onTap: () => openSearch(context),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 child: Row(
                   children: [
-                    Icon(Icons.search_rounded, color: c.textMuted, size: 20),
-                    const SizedBox(width: 12),
+                    Icon(Icons.search_rounded, color: c.textMuted),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'ابحث عن درس أو كلمة · Cari pelajaran atau perkataan',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 14, color: c.textMuted),
+                        style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 13.5, color: c.textMuted),
                       ),
                     ),
                   ],
@@ -279,11 +271,11 @@ class _Metric extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: color ?? c.textMuted),
+        Icon(icon, size: 16, color: color ?? c.accent),
         const SizedBox(width: 5),
         Text(
           text,
-          style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 13, fontWeight: FontWeight.w600, color: c.text),
+          style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 13, fontWeight: FontWeight.w700, color: c.text),
         ),
       ],
     );
@@ -298,10 +290,10 @@ class _EmptyReview extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: c.border),
       ),
       child: Column(
@@ -337,84 +329,76 @@ class _UnitCard extends StatelessWidget {
     final lessons = reviewOnly ? unit.lessons.where((l) => app.isBookmarked(l.n)).toList() : unit.lessons;
 
     return Container(
-      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: c.surface,
         border: Border.all(color: app.unitCompleted(unitIndex) ? c.success.withValues(alpha: 0.5) : c.border),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 14, offset: const Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 42,
-                      height: 42,
+                      width: 40,
+                      height: 40,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c.goldBorder)),
-                      child: Icon(unitIcon(unitIndex), color: c.gold, size: 20),
+                      decoration: BoxDecoration(color: c.accentSoft, borderRadius: BorderRadius.circular(12)),
+                      child: Icon(unitIcon(unitIndex), color: c.accent, size: 21),
                     ),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 10,
+                        runSpacing: 4,
                         children: [
-                          Text(
-                            unit.topic,
-                            style: TextStyle(
-                              fontFamily: AppTheme.uiFont,
-                              fontSize: 12.5,
-                              color: c.gold,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
                           Semantics(
                             header: true,
                             child: Text(
                               unit.title,
                               style: TextStyle(
-                                fontFamily: AppTheme.displayFont,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 24,
-                                height: 1.45,
+                                fontFamily: AppTheme.uiFont,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16.5,
                                 color: c.text,
                               ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(color: c.goldSoft, borderRadius: BorderRadius.circular(999)),
+                            child: Text(
+                              unit.topic,
+                              style: TextStyle(fontSize: 11.5, color: c.gold, fontWeight: FontWeight.w700),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(
-                        '${(progress * 100).round()}٪',
-                        style: TextStyle(
-                          fontFamily: AppTheme.uiFont,
-                          fontWeight: FontWeight.w800,
-                          color: app.unitCompleted(unitIndex) ? c.success : c.accent,
-                          fontSize: 14,
-                        ),
-                      ),
+                    Text(
+                      '${(progress * 100).round()}٪',
+                      style: TextStyle(fontWeight: FontWeight.w800, color: c.accent, fontSize: 15),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(99),
                   child: TweenAnimationBuilder<double>(
                     tween: Tween(end: progress),
-                    duration: AppMotion.of(context, AppMotion.slow),
-                    curve: AppMotion.curve,
+                    duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 600),
                     builder: (context, v, _) => LinearProgressIndicator(
                       value: v,
-                      minHeight: 3,
+                      minHeight: 6,
                       backgroundColor: c.border,
                       valueColor: AlwaysStoppedAnimation(app.unitCompleted(unitIndex) ? c.success : c.accent),
                     ),
@@ -430,7 +414,7 @@ class _UnitCard extends StatelessWidget {
               ],
             ),
           ),
-          Divider(height: 1, color: c.rule),
+          Divider(height: 1, color: c.border.withValues(alpha: 0.7)),
           for (var i = 0; i < lessons.length; i++) ...[
             _LessonRow(lesson: lessons[i]),
             if (i != lessons.length - 1)
@@ -468,13 +452,13 @@ class _LessonRowState extends State<_LessonRow> {
       onExit: (_) => setState(() => _hover = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        color: (_hover && lesson.enabled) ? c.surface2.withValues(alpha: 0.7) : Colors.transparent,
+        color: (_hover && lesson.enabled) ? c.accentSoft.withValues(alpha: 0.45) : Colors.transparent,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: lesson.enabled ? () => openLesson(context, lesson.n) : null,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
               child: Opacity(
                 opacity: lesson.enabled ? 1 : 0.55,
                 child: Row(
@@ -485,22 +469,17 @@ class _LessonRowState extends State<_LessonRow> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: status == LessonStatus.completed ? c.success : Colors.transparent,
-                        border: status == LessonStatus.completed
-                            ? null
-                            : Border.all(color: lesson.enabled ? c.accent.withValues(alpha: 0.55) : c.border),
+                        color: status == LessonStatus.completed ? c.success : (lesson.enabled ? c.accent : c.surface2),
                       ),
                       child: status == LessonStatus.completed
-                          ? Icon(Icons.check_rounded, size: 18, color: c.onAccent)
+                          ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
                           : Text(
                               toArabicNumerals(lesson.n),
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontFamily: AppTheme.displayFont,
-                                fontSize: 15,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                height: 1.2,
-                                color: lesson.enabled ? c.accent : c.textMuted,
+                                color: lesson.enabled ? Colors.white : c.textMuted,
                               ),
                             ),
                     ),
@@ -512,9 +491,8 @@ class _LessonRowState extends State<_LessonRow> {
                           Text(
                             stripTashkeel(lesson.title),
                             style: TextStyle(
-                              fontFamily: AppTheme.displayFont,
-                              fontSize: 18,
-                              height: 1.5,
+                              fontFamily: AppTheme.uiFont,
+                              fontSize: 15.5,
                               fontWeight: lesson.enabled ? FontWeight.w700 : FontWeight.normal,
                               color: c.text,
                             ),
@@ -558,25 +536,19 @@ class _LessonRowState extends State<_LessonRow> {
                     const SizedBox(width: 10),
                     if (lesson.enabled)
                       narrow
-                          ? Icon(Icons.arrow_forward_rounded, size: 18, color: st.fg == c.textMuted ? c.accent : st.fg)
-                          : AnimatedSlide(
-                              duration: AppMotion.of(context, AppMotion.fast),
-                              curve: AppMotion.curve,
-                              offset: Offset(_hover ? -0.08 : 0, 0),
+                          ? Icon(Icons.arrow_back_rounded, size: 18, color: st.fg == c.textMuted ? c.accent : st.fg)
+                          : Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(color: c.accentSoft, borderRadius: BorderRadius.circular(999)),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
                                     'ادخل الآن',
-                                    style: TextStyle(
-                                      fontFamily: AppTheme.uiFont,
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: c.accent,
-                                    ),
+                                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c.accent),
                                   ),
                                   const SizedBox(width: 4),
-                                  Icon(Icons.arrow_forward_rounded, size: 14, color: c.accent),
+                                  Icon(Icons.arrow_back_rounded, size: 14, color: c.accent),
                                 ],
                               ),
                             )

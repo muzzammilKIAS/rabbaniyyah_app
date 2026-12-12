@@ -108,30 +108,36 @@ class SelfAssessCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: c.ink,
+                gradient: LinearGradient(
+                  colors: [c.accent, c.accentStrong],
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                ),
                 borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(color: c.accent.withValues(alpha: 0.3), blurRadius: 14, offset: const Offset(0, 4)),
+                ],
               ),
               child: Row(
                 children: [
-                  Icon(Icons.verified_outlined, color: c.gold, size: 26),
+                  const Icon(Icons.verified_rounded, color: Colors.amber, size: 28),
                   const SizedBox(width: 12),
-                  Expanded(
+                  const Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'تهانينا! لقد حققت كل أهداف الدرس',
                           style: TextStyle(
-                            fontFamily: AppTheme.displayFont,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 18,
-                            height: 1.5,
-                            color: c.onInk,
+                            fontFamily: AppTheme.uiFont,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                            color: Colors.white,
                           ),
                         ),
                         Text(
                           'بارك الله في علمك وسعيك في تعلم لغة القرآن.',
-                          style: TextStyle(fontSize: 12.5, color: c.onInk.withValues(alpha: 0.75)),
+                          style: TextStyle(fontSize: 12.5, color: Colors.white70),
                         ),
                       ],
                     ),
@@ -139,11 +145,11 @@ class SelfAssessCard extends StatelessWidget {
                   TextButton(
                     onPressed: () => CelebrationDialog.show(context),
                     style: TextButton.styleFrom(
-                      backgroundColor: c.gold,
-                      foregroundColor: c.ink,
+                      backgroundColor: Colors.white,
+                      foregroundColor: c.accent,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
-                    child: const Text('عرض الوسام', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5)),
+                    child: const Text('عرض الوسام 🏆', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                   ),
                 ],
               ),

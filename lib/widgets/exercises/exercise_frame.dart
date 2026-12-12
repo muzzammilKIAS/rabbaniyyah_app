@@ -196,8 +196,9 @@ class ExerciseFrame extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: done ? c.success.withValues(alpha: 0.45) : c.border),
+        boxShadow: [BoxShadow(color: c.cardShadow, blurRadius: 12, offset: const Offset(0, 3))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,7 +211,7 @@ class ExerciseFrame extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: done ? c.success : c.accentSoft, shape: BoxShape.circle),
                 child: done
-                    ? Icon(Icons.check_rounded, size: 18, color: c.onAccent)
+                    ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
                     : Text(
                         toArabicNumerals(index + 1),
                         style: TextStyle(fontWeight: FontWeight.w800, color: c.accent, fontSize: 14),

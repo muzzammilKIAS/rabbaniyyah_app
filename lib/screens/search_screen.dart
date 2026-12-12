@@ -109,14 +109,14 @@ class _SearchScreenState extends State<SearchScreen> {
                                 final e = results[i];
                                 return Material(
                                   color: c.surface,
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(14),
                                   child: InkWell(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(14),
                                     onTap: () => openLesson(context, e.lesson.n),
                                     child: Container(
                                       padding: const EdgeInsets.all(14),
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
+                                        borderRadius: BorderRadius.circular(14),
                                         border: Border.all(color: c.border),
                                       ),
                                       child: Row(

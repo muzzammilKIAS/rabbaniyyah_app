@@ -62,6 +62,7 @@ class _ItemChip extends StatelessWidget {
           color: bg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border, width: selected ? 1.8 : 1),
+          boxShadow: selected ? [BoxShadow(color: c.accent2.withValues(alpha: 0.2), blurRadius: 8)] : null,
         ),
         child: Material(
           color: Colors.transparent,
@@ -191,7 +192,7 @@ class _CategorizeExerciseViewState extends State<CategorizeExerciseView> {
             button: _selected != null,
             label: 'Kategori $label',
             child: InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
               onTap: _selected == null ? null : () => _place(_selected!, cat),
               child: AnimatedContainer(
                 duration: motion(context, 160),
@@ -199,7 +200,7 @@ class _CategorizeExerciseViewState extends State<CategorizeExerciseView> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: candidate.isNotEmpty ? c.accentSoft : c.surface2.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: hot ? c.accent : c.border, width: hot ? 1.6 : 1),
                 ),
                 child: Column(
@@ -363,7 +364,7 @@ class _SequenceExerciseViewState extends State<SequenceExerciseView> {
                     toArabicNumerals(p + 1),
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: p < _answer.length ? c.onAccent : c.textMuted,
+                      color: p < _answer.length ? Colors.white : c.textMuted,
                     ),
                   ),
                 ),
@@ -483,8 +484,11 @@ class _FlashcardExerciseViewState extends State<FlashcardExerciseView> {
       constraints: const BoxConstraints(minHeight: 170),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: _back ? c.goldSoft : c.surface,
-        borderRadius: BorderRadius.circular(16),
+        gradient: _back
+            ? null
+            : LinearGradient(colors: [c.accentSoft, c.surface2], begin: Alignment.topRight, end: Alignment.bottomLeft),
+        color: _back ? c.goldSoft : null,
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: _back ? c.goldBorder : c.accent.withValues(alpha: 0.25)),
       ),
       child: Column(
@@ -521,7 +525,7 @@ class _FlashcardExerciseViewState extends State<FlashcardExerciseView> {
           button: true,
           label: _back ? 'Maksud: ${card.meaning}' : 'Kad ${card.word}. Ketik untuk melihat maksud.',
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             onTap: _flip,
             child: AnimatedSwitcher(
               duration: reduce ? Duration.zero : const Duration(milliseconds: 320),
