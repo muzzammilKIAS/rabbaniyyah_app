@@ -182,6 +182,13 @@ class _CopyrightFooter extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
+            'Kolej Islam Antarabangsa Sultan Ismail Petra (KIAS) · Kelantan, Malaysia',
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 11, color: c.textMuted),
+          ),
+          const SizedBox(height: 4),
+          Text(
             '© $year جميع الحقوق محفوظة',
             textAlign: TextAlign.center,
             style: TextStyle(fontFamily: AppTheme.uiFont, fontSize: 10.5, color: c.textMuted.withValues(alpha: 0.75)),
